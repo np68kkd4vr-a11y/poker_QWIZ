@@ -497,6 +497,53 @@ noscript {
     border-radius: 14px;
   }
 }
+
+/* ===== МИНИ-ИГРА 3: БАНК И ПОБОЧКИ ===== */
+.bk-levels{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.bk-lvl{padding:12px 18px;border:1px solid #385345;border-radius:10px;background:#213b30;color:#edf4ed;font:inherit;font-weight:bold;cursor:pointer}
+.bk-lvl:hover{background:#2c4b3d}
+.bk-lvl.active{background:#f3c760;color:#241b08;border-color:#f3c760}
+.bk-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.bk-stat{padding:8px 14px;border:1px solid #294636;border-radius:20px;background:#11271c;color:#e4eadd;font-size:15px}
+.bk-stat.fast{border-color:#47e99a;color:#82f4b3}
+.bk-stat.slow{border-color:#ff7373;color:#ffaaaa}
+.bk-desc{margin:10px auto 14px;max-width:900px;text-align:center;color:#ccd6cc;line-height:1.5;font-size:14px}
+.bk-table{background:radial-gradient(ellipse at center,#14663a 0%,#0c4a29 70%,#083a20 100%);border:3px solid #854d0e;border-radius:18px;padding:16px}
+.bk-prior{width:max-content;max-width:100%;margin:0 auto 14px;padding:8px 18px;border:1px solid rgba(239,198,101,.7);border-radius:20px;background:rgba(0,25,8,.85);color:#ffe7a3;font-weight:bold;text-align:center}
+.bk-seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.bk-seat{padding:10px;border:2px solid #2f6f52;border-radius:12px;background:rgba(0,20,8,.75);text-align:center;color:#fff}
+.bk-seat.allin{border-color:#f3c760;background:rgba(100,67,8,.85)}
+.bk-seat.fold{opacity:.55;border-color:#555}
+.bk-name{color:#fff1bb;font-weight:bold;margin-bottom:6px}
+.bk-badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;margin-bottom:6px;background:#1f6b45;color:#e7fff1}
+.bk-seat.allin .bk-badge{background:#f3c760;color:#241b08}
+.bk-seat.fold .bk-badge{background:#555;color:#eee}
+.bk-bet{font-size:22px;font-weight:bold;color:#fff}
+.bk-bet small{display:block;font-size:11px;font-weight:normal;color:#cbdacb}
+.bk-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px}
+.bk-field{padding:10px;border:1px solid #36533e;border-radius:10px;background:#11271b}
+.bk-field label{display:block;margin-bottom:6px;color:#f4d788;font-weight:bold}
+.bk-field input{width:100%;padding:11px;border:2px solid #45634f;border-radius:8px;background:#0b1c13;color:#fff;font-size:20px;font-family:inherit}
+.bk-field input:focus{outline:none;border-color:#f3c760}
+.bk-field.ok{border-color:#47e99a}
+.bk-field.ok input{border-color:#47e99a;background:#0e3b24}
+.bk-field.bad{border-color:#ff7373}
+.bk-field.bad input{border-color:#ff7373;background:#4a1a1d}
+.bk-right{margin-top:6px;font-size:13px;color:#ffaaaa;min-height:16px}
+.bk-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.bk-btn{padding:12px 18px;border:1px solid transparent;border-radius:10px;background:#f3c760;color:#241b08;font:inherit;font-weight:bold;cursor:pointer}
+.bk-btn:hover:not(:disabled){background:#ffdc83}
+.bk-btn.sec{background:#294437;color:#fff;border-color:#476553}
+.bk-btn.sec:hover:not(:disabled){background:#385b49}
+.bk-btn:disabled{opacity:.45;cursor:not-allowed}
+.bk-result{min-height:30px;margin:14px 0 8px;text-align:center;line-height:1.6;font-weight:bold}
+.bk-result.success{color:#82f4b3}
+.bk-result.error{color:#ffaaaa}
+.bk-explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:12px}
+.bk-explain.hidden{display:none}
+.bk-ex{padding:12px;border:1px solid #36533e;border-radius:10px;background:#11271b;line-height:1.5;font-size:14px;color:#e4eadd}
+.bk-ex b{color:#f4d788}
+.bk-hidden{display:none!important}
 </style>
 </head>
 
@@ -516,6 +563,10 @@ noscript {
     <button class="tab" data-game="game2">
       Определи комбинацию
     </button>
+    <button class="tab" data-game="game3">
+      Банк и побочки
+    </button>
+
   </div>
 
   <!-- ПЕРВАЯ МИНИ-ИГРА -->
@@ -610,6 +661,40 @@ noscript {
         Показать ответ
       </button>
     </div>
+  </section>
+
+  <!-- ТРЕТЬЯ МИНИ-ИГРА: БАНК И ПОБОЧКИ -->
+  <section class="game" id="game3">
+    <div class="bk-levels">
+      <button class="bk-lvl active" data-bk="1">Лёгкий · считаем банк</button>
+      <button class="bk-lvl" data-bk="2">Средний · олын + побочка</button>
+      <button class="bk-lvl" data-bk="3">Сложный · несколько олынов</button>
+    </div>
+
+    <div class="bk-stats">
+      <span class="bk-stat" id="bkScore">Верно: 0 · Неверно: 0</span>
+      <span class="bk-stat" id="bkStreak">Серия: 0</span>
+      <span class="bk-stat" id="bkTimer">Время: 0.0 с</span>
+      <span class="bk-stat" id="bkAvg">Среднее: —</span>
+    </div>
+
+    <p class="bk-desc" id="bkDesc"></p>
+
+    <div class="bk-table">
+      <div class="bk-prior" id="bkPrior"></div>
+      <div class="bk-seats" id="bkSeats"></div>
+    </div>
+
+    <div class="bk-answers" id="bkAnswers"></div>
+    <div class="bk-result" id="bkResult" aria-live="polite"></div>
+
+    <div class="bk-controls">
+      <button class="bk-btn" id="bkCheck">Проверить</button>
+      <button class="bk-btn sec" id="bkShow">Показать разбор</button>
+      <button class="bk-btn sec" id="bkNext">Новый расклад</button>
+    </div>
+
+    <div class="bk-explain bk-hidden" id="bkExplain"></div>
   </section>
 </div>
 
@@ -1386,6 +1471,525 @@ document.querySelectorAll(".tab").forEach(button => {
     $(button.dataset.game).classList.add("active");
   };
 });
+
+
+/* ================= ИГРА 3: БАНК И ПОБОЧКИ ================= */
+
+const BK_CFG = {
+  1: {
+    unit: 100,
+    limit: 30,
+    desc: "Лёгкий: после круга ставок посчитайте весь банк. Учтите банк, который был до круга, ставки колящих и деньги сбросивших игроков, которые уже успели поставить."
+  },
+  2: {
+    unit: 100,
+    limit: 45,
+    desc: "Средний: один игрок в олыне на меньшую сумму. Определите основной банк, в котором участвуют все, и побочный банк только для тех, кто заколлировал полную ставку."
+  },
+  3: {
+    unit: 25,
+    limit: 75,
+    desc: "Сложный: несколько олынов на разные суммы, фолды с частичными ставками и иногда неколлированная часть ставки, которую нужно вернуть игроку."
+  }
+};
+
+const bk = {
+  level: 1,
+  correct: 0,
+  wrong: 0,
+  streak: 0,
+  timedRounds: 0,
+  totalTime: 0,
+  scenario: null,
+  solution: null,
+  startTime: 0,
+  timerId: null,
+  finished: false
+};
+
+function bkRnd(min, max) {
+  return min + Math.floor(Math.random() * (max - min + 1));
+}
+
+function bkFmt(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+}
+
+function bkShuffle(arr) {
+  const a = arr.slice();
+
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+
+  return a;
+}
+
+/* Сценарий: players[{name, bet, status}], status: call | allin | fold */
+function bkGenerate(level) {
+  const cfg = BK_CFG[level];
+  const unit = cfg.unit;
+  let players = [];
+  let prior;
+
+  if (level === 1) {
+    const n = bkRnd(3, 5);
+    const bet = unit * bkRnd(1, 6);
+    const folds = bkRnd(0, Math.min(2, n - 2));
+
+    prior = 100 * bkRnd(2, 15);
+
+    for (let i = 0; i < n; i++) {
+      if (i < folds) {
+        players.push({
+          bet: unit * bkRnd(0, bet / unit - 1),
+          status: "fold"
+        });
+      } else {
+        players.push({ bet: bet, status: "call" });
+      }
+    }
+  }
+
+  if (level === 2) {
+    const n = bkRnd(4, 5);
+    const bet = unit * bkRnd(3, 8);
+    const allin = unit * bkRnd(1, bet / unit - 1);
+    const folds = bkRnd(0, Math.min(2, n - 3));
+
+    prior = 100 * bkRnd(2, 20);
+
+    players.push({ bet: allin, status: "allin" });
+
+    for (let i = 0; i < folds; i++) {
+      players.push({
+        bet: unit * bkRnd(0, bet / unit - 1),
+        status: "fold"
+      });
+    }
+
+    while (players.length < n) {
+      players.push({ bet: bet, status: "call" });
+    }
+  }
+
+  if (level === 3) {
+    const n = bkRnd(5, 6);
+    const allinCount = bkRnd(2, 3);
+    const unmatched = Math.random() < 0.4;
+    const amounts = new Set();
+
+    prior = 25 * bkRnd(8, 80);
+
+    while (amounts.size < allinCount) {
+      amounts.add(unit * bkRnd(4, 60));
+    }
+
+    const allinList = Array.from(amounts).sort((a, b) => a - b);
+    const maxAllin = allinList[allinList.length - 1];
+
+    allinList.forEach(value => {
+      players.push({ bet: value, status: "allin" });
+    });
+
+    let cap;
+
+    if (unmatched) {
+      cap = maxAllin;
+      players.push({
+        bet: maxAllin + unit * bkRnd(4, 30),
+        status: "call"
+      });
+    } else {
+      const callerBet = maxAllin + unit * bkRnd(2, 30);
+      const free = n - allinCount;
+      const callers = bkRnd(2, free);
+
+      cap = callerBet;
+
+      for (let i = 0; i < callers; i++) {
+        players.push({ bet: callerBet, status: "call" });
+      }
+    }
+
+    while (players.length < n) {
+      players.push({
+        bet: unit * bkRnd(0, Math.floor(cap / unit)),
+        status: "fold"
+      });
+    }
+  }
+
+  players = bkShuffle(players);
+
+  players.forEach((player, index) => {
+    player.name = "Игрок " + (index + 1);
+  });
+
+  return { level: level, prior: prior, players: players };
+}
+
+function bkSolve(sc) {
+  const live = sc.players.filter(p => p.status !== "fold");
+  const levels = Array.from(new Set(live.map(p => p.bet)))
+    .sort((a, b) => a - b);
+
+  const pots = [];
+  let prev = 0;
+
+  levels.forEach(limit => {
+    const parts = [];
+    let sum = 0;
+
+    sc.players.forEach(player => {
+      const part = Math.min(player.bet, limit) - Math.min(player.bet, prev);
+
+      if (part > 0) {
+        parts.push({ name: player.name, value: part });
+        sum += part;
+      }
+    });
+
+    const eligible = live
+      .filter(p => p.bet >= limit)
+      .map(p => p.name);
+
+    pots.push({
+      from: prev,
+      to: limit,
+      parts: parts,
+      sum: sum,
+      eligible: eligible,
+      isReturn: eligible.length === 1,
+      prior: 0
+    });
+
+    prev = limit;
+  });
+
+  const real = pots.filter(p => !p.isReturn);
+
+  if (real.length) {
+    real[0].prior = sc.prior;
+    real[0].sum += sc.prior;
+  }
+
+  let sideNumber = 0;
+  let realCount = real.length;
+
+  pots.forEach(pot => {
+    if (pot.isReturn) {
+      pot.label = "Возврат (" + pot.eligible[0] + ")";
+      return;
+    }
+
+    const index = real.indexOf(pot);
+
+    if (realCount === 1) {
+      pot.label = "Банк";
+    } else if (index === 0) {
+      pot.label = "Основной банк";
+    } else {
+      sideNumber++;
+      pot.label = realCount === 2
+        ? "Побочный банк"
+        : "Побочный банк " + sideNumber;
+    }
+  });
+
+  const total = real.reduce((s, p) => s + p.sum, 0);
+
+  return { pots: pots, total: total };
+}
+
+function bkExplainPot(pot) {
+  const pieces = [];
+
+  if (pot.prior) pieces.push("банк до круга " + bkFmt(pot.prior));
+
+  pot.parts.forEach(part => {
+    pieces.push(part.name + " " + bkFmt(part.value));
+  });
+
+  return pieces.join(" + ") + " = <b>" + bkFmt(pot.sum) + "</b>";
+}
+
+function bkRender() {
+  const sc = bk.scenario;
+
+  $("bkDesc").textContent = BK_CFG[bk.level].desc;
+
+  $("bkPrior").textContent =
+    "Банк до этого круга ставок: " + bkFmt(sc.prior);
+
+  $("bkSeats").innerHTML = sc.players.map(player => {
+    const badge = player.status === "allin"
+      ? "ALL-IN"
+      : player.status === "fold"
+        ? "ФОЛД"
+        : "КОЛЛ";
+
+    return `
+      <div class="bk-seat ${player.status}">
+        <div class="bk-name">${player.name}</div>
+        <div class="bk-badge">${badge}</div>
+        <div class="bk-bet">
+          ${bkFmt(player.bet)}
+          <small>внёс в этом круге</small>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  $("bkAnswers").innerHTML = bk.solution.pots.map((pot, index) => `
+    <div class="bk-field" id="bkField${index}">
+      <label for="bkInput${index}">${pot.label}</label>
+      <input
+        id="bkInput${index}"
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        placeholder="Сумма"
+      >
+      <div class="bk-right" id="bkRight${index}"></div>
+    </div>
+  `).join("");
+
+  $("bkAnswers").querySelectorAll("input").forEach((input, index, list) => {
+    input.onkeydown = event => {
+      if (event.key !== "Enter") return;
+
+      event.preventDefault();
+
+      if (index < list.length - 1) {
+        list[index + 1].focus();
+      } else {
+        bkFinish(true);
+      }
+    };
+  });
+
+  $("bkExplain").innerHTML = "";
+  $("bkExplain").classList.add("bk-hidden");
+
+  $("bkCheck").disabled = false;
+  $("bkShow").disabled = false;
+
+  bkSetResult(
+    "Введите суммы по каждому банку. Enter — следующее поле или проверка."
+  );
+}
+
+function bkSetResult(text, type) {
+  const el = $("bkResult");
+
+  el.textContent = text;
+  el.className = "bk-result" + (type ? " " + type : "");
+}
+
+function bkUpdateStats() {
+  $("bkScore").textContent =
+    "Верно: " + bk.correct + " · Неверно: " + bk.wrong;
+
+  $("bkStreak").textContent = "Серия: " + bk.streak;
+
+  $("bkAvg").textContent = bk.timedRounds
+    ? "Среднее: " + (bk.totalTime / bk.timedRounds).toFixed(1) + " с"
+    : "Среднее: —";
+}
+
+function bkTick() {
+  const seconds = (Date.now() - bk.startTime) / 1000;
+  const limit = BK_CFG[bk.level].limit;
+  const el = $("bkTimer");
+
+  el.textContent =
+    "Время: " + seconds.toFixed(1) + " с · норма " + limit + " с";
+
+  el.className = "bk-stat" + (seconds > limit ? " slow" : "");
+}
+
+function bkStartTimer() {
+  clearInterval(bk.timerId);
+
+  bk.startTime = Date.now();
+  bkTick();
+
+  bk.timerId = setInterval(bkTick, 100);
+}
+
+function bkStopTimer() {
+  clearInterval(bk.timerId);
+  bk.timerId = null;
+}
+
+function bkNewRound(startTimer) {
+  bk.scenario = bkGenerate(bk.level);
+  bk.solution = bkSolve(bk.scenario);
+  bk.finished = false;
+
+  bkRender();
+  bkUpdateStats();
+
+  if (startTimer) {
+    bkStartTimer();
+
+    const first = $("bkInput0");
+    if (first) first.focus();
+  } else {
+    bkStopTimer();
+    $("bkTimer").textContent = "Время: 0.0 с";
+    $("bkTimer").className = "bk-stat";
+  }
+}
+
+function bkFinish(check) {
+  if (bk.finished) return;
+
+  const pots = bk.solution.pots;
+  const inputs = pots.map((pot, index) => $("bkInput" + index));
+
+  if (check && inputs.some(input => input.value.trim() === "")) {
+    bkSetResult("Заполните все поля или нажмите «Показать разбор».", "error");
+    return;
+  }
+
+  bk.finished = true;
+  bkStopTimer();
+
+  const seconds = (Date.now() - bk.startTime) / 1000;
+  let allCorrect = true;
+
+  pots.forEach((pot, index) => {
+    const field = $("bkField" + index);
+    const input = inputs[index];
+
+    input.disabled = true;
+
+    if (!check) {
+      $("bkRight" + index).textContent = "Ответ: " + bkFmt(pot.sum);
+      return;
+    }
+
+    const value = Number(input.value.replace(/\D/g, ""));
+
+    if (value === pot.sum) {
+      field.classList.add("ok");
+    } else {
+      allCorrect = false;
+      field.classList.add("bad");
+      $("bkRight" + index).textContent = "Верно: " + bkFmt(pot.sum);
+    }
+  });
+
+  $("bkCheck").disabled = true;
+  $("bkShow").disabled = true;
+
+  const limit = BK_CFG[bk.level].limit;
+  const timeText = seconds.toFixed(1) + " с";
+
+  if (check) {
+    bk.timedRounds++;
+    bk.totalTime += seconds;
+
+    if (allCorrect) {
+      bk.correct++;
+      bk.streak++;
+
+      const speed = seconds <= limit
+        ? " Уложились в норму (" + limit + " с)."
+        : " Верно, но медленнее нормы (" + limit + " с).";
+
+      bkSetResult("Верно! Время: " + timeText + "." + speed, "success");
+    } else {
+      bk.wrong++;
+      bk.streak = 0;
+
+      bkSetResult(
+        "Есть ошибки. Время: " + timeText + ". Разбор ниже.",
+        "error"
+      );
+    }
+  } else {
+    bkSetResult("Разбор раздачи. Попытка не учитывается в счёте.");
+  }
+
+  bkShowExplain();
+  bkUpdateStats();
+}
+
+function bkShowExplain() {
+  const sol = bk.solution;
+  const container = $("bkExplain");
+
+  let html = sol.pots.map(pot => {
+    if (pot.isReturn) {
+      return `
+        <div class="bk-ex">
+          <b>${pot.label}</b><br>
+          Никто не уравнял эту часть ставки (от ${bkFmt(pot.from)}
+          до ${bkFmt(pot.to)}), поэтому она возвращается:
+          <b>${bkFmt(pot.sum)}</b>.
+        </div>
+      `;
+    }
+
+    return `
+      <div class="bk-ex">
+        <b>${pot.label}</b> (уровень ${bkFmt(pot.from)}–${bkFmt(pot.to)})<br>
+        ${bkExplainPot(pot)}<br>
+        Претенденты: ${pot.eligible.join(", ")}.
+      </div>
+    `;
+  }).join("");
+
+  html += `
+    <div class="bk-ex">
+      <b>Общий банк к розыгрышу:</b> ${bkFmt(sol.total)}<br>
+      Сумма всех банков, без возврата.
+    </div>
+  `;
+
+  container.innerHTML = html;
+  container.classList.remove("bk-hidden");
+}
+
+function bkSetLevel(level) {
+  bk.level = level;
+
+  document.querySelectorAll(".bk-lvl").forEach(button => {
+    button.classList.toggle("active", Number(button.dataset.bk) === level);
+  });
+
+  bkNewRound(true);
+}
+
+function initGame3() {
+  document.querySelectorAll(".bk-lvl").forEach(button => {
+    button.onclick = () => bkSetLevel(Number(button.dataset.bk));
+  });
+
+  $("bkCheck").onclick = () => bkFinish(true);
+  $("bkShow").onclick = () => bkFinish(false);
+  $("bkNext").onclick = () => bkNewRound(true);
+
+  document.querySelectorAll(".tab, .game-tab").forEach(button => {
+    button.addEventListener("click", () => {
+      if (button.dataset.game === "game3") {
+        if (!bk.finished) bkStartTimer();
+        const first = $("bkInput0");
+        if (first && !bk.finished) first.focus();
+      } else {
+        bkStopTimer();
+      }
+    });
+  });
+
+  bkNewRound(false);
+}
+
+initGame3();
 
 /* ================= ЗАПУСК ================= */
 
